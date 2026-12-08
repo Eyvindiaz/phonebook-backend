@@ -5,13 +5,16 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "build:ui": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && cd ../FullStackOpen/part2/phonebook && npm run build && node -e \"require('fs').cpSync('dist', '../../../phonebook-backend/dist', { recursive: true })\"",
+    "deploy:full": "npm run build:ui && git add . && git commit -m uibuild && git push"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^4.22.3",
     "morgan": "^1.12.1"
   },
