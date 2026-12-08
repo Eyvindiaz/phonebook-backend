@@ -16,8 +16,20 @@ mongoose
   })
 
 const personSchema = new mongoose.Schema({
-  name: String,
-  number: String,
+  name: {
+    type: String,
+    minLength: 3,
+    required: true,
+  },
+  number: {
+    type: String,
+    minLength: 8,
+    required: true,
+    validate: {
+      validator: (value) => /^\d{2,3}-\d+$/.test(value),
+      message: props => `${props.value} is not a valid phone number, use the format 09-1234556 or 040-22334455`,
+    },
+  },
 })
 
 personSchema.set('toJSON', {
