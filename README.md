@@ -2,6 +2,8 @@
 
 Ejercicios 3.1 a 3.11 del curso Full Stack Open de la Universidad de Helsinki ([fullstackopen.com/es](https://fullstackopen.com/es)). Es un servidor hecho con Node.js y Express que guarda en memoria la lista de personas de la agenda.
 
+La aplicación está publicada en [https://phonebook-backend-willy.onrender.com](https://phonebook-backend-willy.onrender.com).
+
 ## Rutas
 
 - `GET /api/persons`: devuelve todas las personas.
